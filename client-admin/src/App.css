@@ -1,0 +1,288 @@
+/* ===== RESET ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f7fb;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: #5b2be0;
+  font-weight: 500;
+}
+
+a:hover {
+  color: #3f1cb3;
+}
+
+/* ===== LAYOUT ===== */
+.body-admin {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #ddd;
+  padding: 14px 0;
+  margin-bottom: 24px;
+}
+
+/* ===== FLOAT (legacy) ===== */
+.float-left { float: left; }
+.float-right { float: right; }
+.float-clear { clear: both; }
+
+/* ===== TYPO ===== */
+h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* ===== TABLE ===== */
+.datatable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.datatable th {
+  background: #111827;
+  color: #fff;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.datatable td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.datatable tr:hover td {
+  background: #f1f5ff;
+}
+
+/* ===== LINK ===== */
+.link {
+  color: #4f46e5;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.link:hover {
+  color: #312e81;
+}
+
+/* ===== FORM ===== */
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+
+/* ❌ FIX QUAN TRỌNG: bỏ width 100% global */
+button,
+input[type="submit"] {
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: #1f2937;
+}
+
+/* ===== IMAGE ===== */
+img {
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ===== GRID ===== */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-panel,
+.admin-home-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ===== NAVBAR ===== */
+.admin-navbar {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 14px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-item {
+  color: #111827;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-item:hover {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.nav-item.active {
+  background: #111827;
+  color: #fff;
+}
+
+.logout {
+  color: #ef4444;
+}
+
+/* ===== ADMIN LOGIN ===== */
+.admin-auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+.admin-auth-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.admin-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-auth-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===== FIX BUTTON GROUP (CHÍNH) ===== */
+.admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.admin-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-btn:hover {
+  background: #1f2937;
+}
+
+.admin-btn.delete {
+  background: #ef4444;
+}
+
+.admin-btn.delete:hover {
+  background: #dc2626;
+}
+
+/* ===== PAGINATION ===== */
+.pagination-wrap {
+  padding-top: 16px;
+  text-align: center;
+}
+
+.page-item {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 34px;
+  height: 34px;
+  margin: 0 4px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-item.active {
+  background: #111827;
+  color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
