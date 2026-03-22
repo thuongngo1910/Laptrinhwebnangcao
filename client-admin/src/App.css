@@ -480,3 +480,62 @@ button:hover {
     padding: 24px 18px;
   }
 }
+.admin-auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 20px;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.admin-auth-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 18px;
+  color: #111827;
+}
+
+.admin-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-auth-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-auth-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.admin-auth-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.admin-auth-btn {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  margin-top: 4px;
+}
