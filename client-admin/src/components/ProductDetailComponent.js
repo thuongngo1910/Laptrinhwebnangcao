@@ -83,12 +83,7 @@ class ProductDetail extends Component {
     );
 
     if (name && price > 0 && category && image) {
-      const prod = {
-        name,
-        price,
-        category,
-        image,
-      };
+      const prod = { name, price, category, image };
       this.apiPostProduct(prod);
     } else {
       alert("Please input name, price, category and image");
@@ -108,12 +103,7 @@ class ProductDetail extends Component {
     );
 
     if (id && name && price > 0 && category && image) {
-      const prod = {
-        name,
-        price,
-        category,
-        image,
-      };
+      const prod = { name, price, category, image };
       this.apiPutProduct(id, prod);
     } else {
       alert("Please input id, name, price, category and image");
@@ -147,7 +137,7 @@ class ProductDetail extends Component {
   apiGetCategories() {
     const config = { headers: { "x-access-token": this.context.token } };
     axios.get("/api/admin/categories", config).then((res) => {
-      const result = res.data;
+      const result = res.data || [];
       this.setState({
         categories: result,
         cmbCategory: result.length > 0 ? result[0]._id : "",
@@ -212,12 +202,12 @@ class ProductDetail extends Component {
         } else {
           axios
             .get("/api/admin/products?page=" + (this.props.curPage - 1), config)
-            .then((res) => {
-              const result = res.data;
+            .then((res2) => {
+              const result2 = res2.data;
               this.props.updateProducts(
-                result.products,
-                result.noPages,
-                result.curPage
+                result2.products,
+                result2.noPages,
+                result2.curPage
               );
             });
         }
@@ -225,131 +215,106 @@ class ProductDetail extends Component {
   }
 
   render() {
-    const cates = this.state.categories.map((cate) => {
-      return (
-        <option key={cate._id} value={cate._id}>
-          {cate.name}
-        </option>
-      );
-    });
+    const cates = this.state.categories.map((cate) => (
+      <option key={cate._id} value={cate._id}>
+        {cate.name}
+      </option>
+    ));
 
     return (
-      <div>
+      <div className="product-detail-box">
         <h2 className="text-center">PRODUCT DETAIL</h2>
 
-        <form>
-          <table>
-            <tbody>
-              <tr>
-                <td>ID</td>
-                <td>
-                  <input
-                    type="text"
-                    value={this.state.txtID}
-                    onChange={(e) => {
-                      this.setState({ txtID: e.target.value });
-                    }}
-                    readOnly
-                  />
-                </td>
-              </tr>
+        <form className="product-detail-form">
+          <div className="product-detail-group">
+            <label>ID</label>
+            <input
+              type="text"
+              value={this.state.txtID}
+              onChange={(e) => this.setState({ txtID: e.target.value })}
+              readOnly
+            />
+          </div>
 
-              <tr>
-                <td>Name</td>
-                <td>
-                  <input
-                    type="text"
-                    value={this.state.txtName}
-                    onChange={(e) => {
-                      this.setState({ txtName: e.target.value });
-                    }}
-                  />
-                </td>
-              </tr>
+          <div className="product-detail-group">
+            <label>Name</label>
+            <input
+              type="text"
+              value={this.state.txtName}
+              onChange={(e) => this.setState({ txtName: e.target.value })}
+              placeholder="Nhập tên sản phẩm"
+            />
+          </div>
 
-              <tr>
-                <td>Price</td>
-                <td>
-                  <input
-                    type="text"
-                    value={this.state.txtPrice}
-                    onChange={this.handlePriceChange}
-                    placeholder="Nhập giá"
-                  />
-                </td>
-              </tr>
+          <div className="product-detail-group">
+            <label>Price</label>
+            <input
+              type="text"
+              value={this.state.txtPrice}
+              onChange={this.handlePriceChange}
+              placeholder="Nhập giá"
+            />
+          </div>
 
-              <tr>
-                <td>Image</td>
-                <td>
-                  <input
-                    type="file"
-                    name="fileImage"
-                    accept="image/jpeg, image/png, image/gif"
-                    onChange={this.previewImage}
-                  />
-                </td>
-              </tr>
+          <div className="product-detail-group">
+            <label>Image</label>
+            <input
+              type="file"
+              name="fileImage"
+              accept="image/jpeg, image/png, image/gif"
+              onChange={this.previewImage}
+            />
+          </div>
 
-              <tr>
-                <td>Category</td>
-                <td>
-                  <select
-                    value={this.state.cmbCategory}
-                    onChange={(e) => {
-                      this.setState({ cmbCategory: e.target.value });
-                    }}
-                  >
-                    {cates}
-                  </select>
-                </td>
-              </tr>
+          <div className="product-detail-group">
+            <label>Category</label>
+            <select
+              value={this.state.cmbCategory}
+              onChange={(e) => this.setState({ cmbCategory: e.target.value })}
+            >
+              {cates}
+            </select>
+          </div>
 
-              <tr>
-                <td></td>
-                <td>
-                  <div className="admin-actions">
-                    <button
-                      type="button"
-                      className="admin-btn"
-                      onClick={this.btnAddClick}
-                    >
-                      ADD NEW
-                    </button>
+          <div className="admin-actions">
+            <button
+              type="button"
+              className="admin-btn"
+              onClick={this.btnAddClick}
+            >
+              ADD NEW
+            </button>
 
-                    <button
-                      type="button"
-                      className="admin-btn"
-                      onClick={this.btnUpdateClick}
-                    >
-                      UPDATE
-                    </button>
+            <button
+              type="button"
+              className="admin-btn"
+              onClick={this.btnUpdateClick}
+            >
+              UPDATE
+            </button>
 
-                    <button
-                      type="button"
-                      className="admin-btn delete"
-                      onClick={this.btnDeleteClick}
-                    >
-                      DELETE
-                    </button>
-                  </div>
-                </td>
-              </tr>
+            <button
+              type="button"
+              className="admin-btn delete"
+              onClick={this.btnDeleteClick}
+            >
+              DELETE
+            </button>
+          </div>
 
-              <tr>
-                <td colSpan="2">
-                  {this.state.imgProduct ? (
-                    <img
-                      src={this.getImageSrc(this.state.imgProduct)}
-                      width="300"
-                      height="300"
-                      alt="product"
-                    />
-                  ) : null}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="product-preview-wrap">
+            {this.state.imgProduct ? (
+              <img
+                src={this.getImageSrc(this.state.imgProduct)}
+                className="product-preview-image"
+                alt="product"
+              />
+            ) : (
+              <div className="product-preview-empty">
+                Chưa có ảnh sản phẩm
+              </div>
+            )}
+          </div>
         </form>
       </div>
     );
